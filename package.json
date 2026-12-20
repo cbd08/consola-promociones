@@ -1,0 +1,21 @@
+{
+  "name": "consola-promociones",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm exec --workspace=apps/web -- tsc --noEmit"
+  },
+  "devDependencies": {
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "3.10.3"
+  }
+}
