@@ -25,17 +25,8 @@ export function DataTable<T>({
   caption,
 }: DataTableProps<T>) {
   return (
-    <div
-      className="ui-table-container"
-      role="region"
-      aria-label={caption}
-      tabIndex={0}
-    >
-      <table
-        className="ui-table"
-        aria-label={caption}
-        aria-busy={loading}
-      >
+    <div className="ui-table-container" role="region" aria-label={caption} tabIndex={0}>
+      <table className="ui-table" aria-label={caption} aria-busy={loading}>
         <thead>
           <tr>
             {columns.map((column) => (
@@ -55,19 +46,13 @@ export function DataTable<T>({
         <tbody>
           {loading ? (
             <tr>
-              <td
-                colSpan={columns.length}
-                className="ui-table-empty"
-              >
+              <td colSpan={columns.length} className="ui-table-empty">
                 Cargando información...
               </td>
             </tr>
           ) : data.length === 0 ? (
             <tr>
-              <td
-                colSpan={columns.length}
-                className="ui-table-empty"
-              >
+              <td colSpan={columns.length} className="ui-table-empty">
                 {emptyMessage}
               </td>
             </tr>

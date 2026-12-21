@@ -6,6 +6,16 @@ El sistema permite administrar reglas de descuento, consultar su historial de mo
 
 La solución está organizada en un monorepo con npm Workspaces, una aplicación Next.js Full Stack, un servicio independiente de procesamiento en segundo plano y una librería reutilizable de componentes.
 
+## Arranque con la base de datos ya configurada
+
+Para una instalación nueva, seguir primero la [sección 5](#5-instalación-y-configuración). Una vez ejecutados los siete scripts y configuradas las credenciales, iniciar los tres servicios desde la raíz del repositorio con Docker Desktop abierto.
+
+```bash
+docker compose --profile completo up -d --build
+```
+
+Comprobar [la conexión con SQL Server](http://localhost:3000/api/health) y abrir [Promociones](http://localhost:3000) o [Recálculos](http://localhost:3000/recalculos). La [sección 6](#6-ejecución-del-proyecto) explica cómo ejecutar la web y el worker con npm durante el desarrollo.
+
 ## Tabla de contenido
 
 - [1. Funcionalidades](#1-funcionalidades)
@@ -73,51 +83,51 @@ La solución está organizada en un monorepo con npm Workspaces, una aplicación
 
 ### Entorno de desarrollo
 
-| Herramienta | Versión utilizada |
-|---|---|
-| Sistema operativo | Windows 11 Pro, 64 bits |
-| Node.js | 22.20.0 |
-| npm | 10.9.3 |
-| Git | 2.49.0 |
-| Docker Engine | 29.10.2 |
-| Docker Compose | 5.8.1 |
-| SQL Server | 2022 Developer Edition (16.x) |
-| Virtualización | WSL 2 |
+| Herramienta       | Versión utilizada                    |
+| ----------------- | ------------------------------------ |
+| Sistema operativo | Windows 11 Pro, 64 bits              |
+| Node.js           | 22.20.0                              |
+| npm               | 10.9.3                               |
+| Git               | 2.49.0                               |
+| Docker Engine     | 29.10.2                              |
+| Docker Compose    | 5.8.1                                |
+| SQL Server        | 2022 Developer Edition (16.0.4335.5) |
+| Virtualización    | WSL 2                                |
 
 ### Aplicación web
 
-| Tecnología | Versión | Propósito |
-|---|---|---|
-| Next.js | 16.5.3 | Aplicación Full Stack con App Router |
-| React | 19.3.1 | Construcción de interfaces |
-| TypeScript | 5.9.3 | Tipado estático en modo estricto |
-| React Hook Form | 7.94.0 | Gestión de formularios |
-| Zod | 4.6.7 | Validación de datos |
-| SWR | Según package-lock.json | Consulta y actualización de información |
-| CSS Modules | Integrado con Next.js | Estilos encapsulados |
-| Lucide React | Según package-lock.json | Iconografía |
+| Tecnología      | Versión                 | Propósito                               |
+| --------------- | ----------------------- | --------------------------------------- |
+| Next.js         | 16.5.3                  | Aplicación Full Stack con App Router    |
+| React           | 19.3.1                  | Construcción de interfaces              |
+| TypeScript      | 5.9.3                   | Tipado estático en modo estricto        |
+| React Hook Form | 7.94.0                  | Gestión de formularios                  |
+| Zod             | 4.6.7                   | Validación de datos                     |
+| SWR             | Según package-lock.json | Consulta y actualización de información |
+| CSS Modules     | Integrado con Next.js   | Estilos encapsulados                    |
+| Lucide React    | Según package-lock.json | Iconografía                             |
 
 ### Backend y base de datos
 
-| Tecnología | Propósito |
-|---|---|
-| Next.js Route Handlers | Exposición de endpoints HTTP |
-| Node.js | Ejecución del backend y del worker |
-| mssql 12.8.9 | Conexión con SQL Server |
-| SQL Server 2022 | Persistencia de información |
-| T-SQL | Procedimientos almacenados y transacciones |
-| Docker Compose | Administración de contenedores |
+| Tecnología             | Propósito                                  |
+| ---------------------- | ------------------------------------------ |
+| Next.js Route Handlers | Exposición de endpoints HTTP               |
+| Node.js                | Ejecución del backend y del worker         |
+| mssql 12.8.9           | Conexión con SQL Server                    |
+| SQL Server 2022        | Persistencia de información                |
+| T-SQL                  | Procedimientos almacenados y transacciones |
+| Docker Compose         | Administración de contenedores             |
 
 ### Herramientas de desarrollo
 
-| Tecnología | Versión | Propósito |
-|---|---|---|
-| Vite | 7.3.8 | Compilación del kit de componentes |
-| Storybook | 10.6.11 | Documentación visual de componentes |
-| Vitest | 3.2.6 | Pruebas automatizadas |
-| ESLint | 10.17.0 | Análisis estático de código |
-| Prettier | 3.10.3 | Formato de código |
-| npm Workspaces | Integrado con npm | Administración del monorepo |
+| Tecnología     | Versión           | Propósito                           |
+| -------------- | ----------------- | ----------------------------------- |
+| Vite           | 7.3.8             | Compilación del kit de componentes  |
+| Storybook      | 10.6.11           | Documentación visual de componentes |
+| Vitest         | 3.2.6             | Pruebas automatizadas               |
+| ESLint         | 10.17.0           | Análisis estático de código         |
+| Prettier       | 3.10.3            | Formato de código                   |
+| npm Workspaces | Integrado con npm | Administración del monorepo         |
 
 Las versiones exactas de las dependencias se encuentran registradas en `package-lock.json`.
 
@@ -141,19 +151,19 @@ Clientes SQL compatibles:
 
 ### Requisitos de hardware
 
-| Recurso | Recomendación |
-|---|---|
-| Memoria RAM mínima | 8 GB |
-| Memoria RAM recomendada | 16 GB |
-| Espacio disponible | 10 GB |
+| Recurso                 | Recomendación |
+| ----------------------- | ------------- |
+| Memoria RAM mínima      | 8 GB          |
+| Memoria RAM recomendada | 16 GB         |
+| Espacio disponible      | 10 GB         |
 
 ### Puertos utilizados
 
-| Puerto | Servicio |
-|---|---|
-| 1433 | SQL Server |
-| 3000 | Aplicación Next.js |
-| 6006 | Storybook |
+| Puerto | Servicio           |
+| ------ | ------------------ |
+| 1433   | SQL Server         |
+| 3000   | Aplicación Next.js |
+| 6006   | Storybook          |
 
 Es necesario verificar que los puertos se encuentren disponibles antes de iniciar los servicios.
 
@@ -248,13 +258,13 @@ flowchart TD
 
 ### Responsabilidades
 
-| Componente | Responsabilidad |
-|---|---|
-| `apps/web` | Interfaz de usuario, endpoints HTTP y lógica de negocio |
-| `apps/worker` | Procesamiento asíncrono del recálculo |
-| `packages/ui-kit` | Componentes reutilizables de interfaz |
-| `database` | Modelo de datos, procedimientos, índices y permisos |
-| `tests` | Pruebas automatizadas |
+| Componente        | Responsabilidad                                         |
+| ----------------- | ------------------------------------------------------- |
+| `apps/web`        | Interfaz de usuario, endpoints HTTP y lógica de negocio |
+| `apps/worker`     | Procesamiento asíncrono del recálculo                   |
+| `packages/ui-kit` | Componentes reutilizables de interfaz                   |
+| `database`        | Modelo de datos, procedimientos, índices y permisos     |
+| `tests`           | Pruebas automatizadas                                   |
 
 La aplicación web y el worker se ejecutan como procesos independientes y utilizan SQL Server como mecanismo de persistencia y coordinación.
 
@@ -306,11 +316,11 @@ La instalación incluye la aplicación web, el worker y el kit de componentes.
 
 El proyecto contiene tres archivos de ejemplo.
 
-| Archivo de ejemplo | Archivo que debe crearse |
-|---|---|
-| `.env.example` | `.env` |
-| `apps/web/.env.example` | `apps/web/.env.local` |
-| `apps/worker/.env.example` | `apps/worker/.env` |
+| Archivo de ejemplo         | Archivo que debe crearse |
+| -------------------------- | ------------------------ |
+| `.env.example`             | `.env`                   |
+| `apps/web/.env.example`    | `apps/web/.env.local`    |
+| `apps/worker/.env.example` | `apps/worker/.env`       |
 
 En PowerShell, ejecutar los siguientes comandos durante la instalación inicial.
 
@@ -394,13 +404,13 @@ Abrir SQL Server Management Studio o el cliente SQL de preferencia.
 
 Utilizar la siguiente configuración.
 
-| Parámetro | Valor |
-|---|---|
-| Servidor | `127.0.0.1,1433` |
-| Autenticación | SQL Server Authentication |
-| Usuario | `sa` |
-| Contraseña | Valor configurado en `MSSQL_SA_PASSWORD` |
-| Base de datos inicial | `master` |
+| Parámetro                           | Valor                                       |
+| ----------------------------------- | ------------------------------------------- |
+| Servidor                            | `127.0.0.1,1433`                            |
+| Autenticación                       | SQL Server Authentication                   |
+| Usuario                             | `sa`                                        |
+| Contraseña                          | Valor configurado en `MSSQL_SA_PASSWORD`    |
+| Base de datos inicial               | `master`                                    |
 | Confiar en certificado del servidor | Habilitado únicamente para desarrollo local |
 
 ### Paso 8. Ejecutar los scripts de base de datos
@@ -409,15 +419,15 @@ Los scripts se encuentran en el directorio `database`.
 
 Deben ejecutarse completos y en el siguiente orden.
 
-| Orden | Archivo | Descripción |
-|---|---|---|
-| 01 | [01-create-database.sql](database/01-create-database.sql) | Crea la base de datos |
-| 02 | [02-create-tables.sql](database/02-create-tables.sql) | Crea las tablas y restricciones |
-| 03 | [03-create-indexes.sql](database/03-create-indexes.sql) | Crea los índices |
-| 04 | [04-promociones-procedures.sql](database/04-promociones-procedures.sql) | Crea los procedimientos de promociones |
-| 05 | [05-recalculo-procedures.sql](database/05-recalculo-procedures.sql) | Crea los procedimientos de recálculo |
-| 06 | [06-seed-data.sql](database/06-seed-data.sql) | Inserta los datos ficticios de prueba |
-| 07 | [07-permisos.sql](database/07-permisos.sql) | Crea el login, el usuario y sus permisos |
+| Orden | Archivo                                                                 | Descripción                              |
+| ----- | ----------------------------------------------------------------------- | ---------------------------------------- |
+| 01    | [01-create-database.sql](database/01-create-database.sql)               | Crea la base de datos                    |
+| 02    | [02-create-tables.sql](database/02-create-tables.sql)                   | Crea las tablas y restricciones          |
+| 03    | [03-create-indexes.sql](database/03-create-indexes.sql)                 | Crea los índices                         |
+| 04    | [04-promociones-procedures.sql](database/04-promociones-procedures.sql) | Crea los procedimientos de promociones   |
+| 05    | [05-recalculo-procedures.sql](database/05-recalculo-procedures.sql)     | Crea los procedimientos de recálculo     |
+| 06    | [06-seed-data.sql](database/06-seed-data.sql)                           | Inserta los datos ficticios de prueba    |
+| 07    | [07-permisos.sql](database/07-permisos.sql)                             | Crea el login, el usuario y sus permisos |
 
 Para ejecutar cada script desde SSMS:
 
@@ -513,12 +523,12 @@ El worker utiliza las mismas credenciales de aplicación que el backend.
 
 ### Variables de configuración del worker
 
-| Variable | Valor inicial | Descripción |
-|---|---:|---|
-| `WORKER_DURATION_SECONDS` | 60 | Duración aproximada de una ejecución exitosa |
-| `WORKER_FAILURE_RATE` | 0.2 | Probabilidad de fallo del 20 % por ejecución |
-| `WORKER_TOTAL_PRODUCTS` | 50000 | Cantidad simulada de productos |
-| `WORKER_POLL_INTERVAL_MS` | 2000 | Intervalo de consulta de trabajos pendientes en milisegundos |
+| Variable                  | Valor inicial | Descripción                                                  |
+| ------------------------- | ------------: | ------------------------------------------------------------ |
+| `WORKER_DURATION_SECONDS` |            60 | Duración aproximada de una ejecución exitosa                 |
+| `WORKER_FAILURE_RATE`     |           0.2 | Probabilidad de fallo del 20 % por ejecución                 |
+| `WORKER_TOTAL_PRODUCTS`   |         50000 | Cantidad simulada de productos                               |
+| `WORKER_POLL_INTERVAL_MS` |          2000 | Intervalo de consulta de trabajos pendientes en milisegundos |
 
 ### Paso 12. Verificar la base de datos
 
@@ -540,11 +550,11 @@ FROM dbo.recalculo_ejecucion;
 
 En una base de datos recién creada, después de ejecutar los datos de prueba, se esperan los siguientes registros.
 
-| Tabla | Registros |
-|---|---:|
-| `promocion` | 20 |
-| `promocion_historial` | 23 |
-| `recalculo_ejecucion` | 5 |
+| Tabla                 | Registros |
+| --------------------- | --------: |
+| `promocion`           |        20 |
+| `promocion_historial` |        23 |
+| `recalculo_ejecucion` |         5 |
 
 También se puede verificar la versión del motor mediante la siguiente consulta.
 
@@ -607,11 +617,11 @@ Respuesta esperada:
 
 ### Rutas principales
 
-| Pantalla | URL |
-|---|---|
-| Gestión de promociones | [http://localhost:3000](http://localhost:3000) |
-| Recálculo de precios | [http://localhost:3000/recalculos](http://localhost:3000/recalculos) |
-| Estado de la conexión | [http://localhost:3000/api/health](http://localhost:3000/api/health) |
+| Pantalla               | URL                                                                  |
+| ---------------------- | -------------------------------------------------------------------- |
+| Gestión de promociones | [http://localhost:3000](http://localhost:3000)                       |
+| Recálculo de precios   | [http://localhost:3000/recalculos](http://localhost:3000/recalculos) |
+| Estado de la conexión  | [http://localhost:3000/api/health](http://localhost:3000/api/health) |
 
 ---
 
@@ -621,11 +631,11 @@ El proyecto incluye un `Dockerfile` con compilación multietapa y un archivo `do
 
 ### Servicios disponibles
 
-| Servicio | Descripción |
-|---|---|
-| `sqlserver` | Motor SQL Server 2022 Developer |
-| `web` | Aplicación Next.js compilada en modo standalone |
-| `worker` | Servicio de procesamiento asíncrono |
+| Servicio    | Descripción                                     |
+| ----------- | ----------------------------------------------- |
+| `sqlserver` | Motor SQL Server 2022 Developer                 |
+| `web`       | Aplicación Next.js compilada en modo standalone |
+| `worker`    | Servicio de procesamiento asíncrono             |
 
 El perfil `completo` permite ejecutar los tres servicios conjuntamente.
 
@@ -733,12 +743,12 @@ Esta decisión permite manejar estructuras diferentes sin agregar columnas que s
 
 ### Tipos de promociones
 
-| Tipo | Parámetros | Validaciones principales |
-|---|---|---|
-| `PORCENTAJE` | `porcentaje`, `tope` | Porcentaje entre 1 y 90. Tope opcional positivo |
-| `MONTO_FIJO` | `monto`, `compraMinima` | Monto positivo y compra mínima mayor o igual a cero |
-| `DOS_POR_UNO` | `producto` | Producto obligatorio |
-| `PRECIO_ESPECIAL` | `precio` | Precio mayor que cero |
+| Tipo              | Parámetros              | Validaciones principales                            |
+| ----------------- | ----------------------- | --------------------------------------------------- |
+| `PORCENTAJE`      | `porcentaje`, `tope`    | Porcentaje entre 1 y 90. Tope opcional positivo     |
+| `MONTO_FIJO`      | `monto`, `compraMinima` | Monto positivo y compra mínima mayor o igual a cero |
+| `DOS_POR_UNO`     | `producto`              | Producto obligatorio                                |
+| `PRECIO_ESPECIAL` | `precio`                | Precio mayor que cero                               |
 
 La fecha final de una promoción debe ser mayor o igual a su fecha de inicio.
 
@@ -800,12 +810,12 @@ Permite consultar el progreso, el estado, la cantidad de productos procesados, l
 
 ### Estados de ejecución
 
-| Estado | Descripción |
-|---|---|
+| Estado      | Descripción                                       |
+| ----------- | ------------------------------------------------- |
 | `PENDIENTE` | Solicitud registrada y pendiente de procesamiento |
-| `EN_CURSO` | Ejecución tomada por el worker |
-| `OK` | Procesamiento finalizado correctamente |
-| `ERROR` | Procesamiento finalizado con errores |
+| `EN_CURSO`  | Ejecución tomada por el worker                    |
+| `OK`        | Procesamiento finalizado correctamente            |
+| `ERROR`     | Procesamiento finalizado con errores              |
 
 ```mermaid
 stateDiagram-v2
@@ -821,23 +831,23 @@ stateDiagram-v2
 
 #### Promociones
 
-| Procedimiento | Responsabilidad |
-|---|---|
-| `usp_promocion_guardar` | Crear o actualizar promociones y registrar su historial |
-| `usp_promocion_obtener` | Consultar una promoción por identificador |
-| `usp_promocion_listar` | Aplicar filtros y paginación |
-| `usp_promocion_historial` | Consultar el historial de una promoción |
+| Procedimiento             | Responsabilidad                                         |
+| ------------------------- | ------------------------------------------------------- |
+| `usp_promocion_guardar`   | Crear o actualizar promociones y registrar su historial |
+| `usp_promocion_obtener`   | Consultar una promoción por identificador               |
+| `usp_promocion_listar`    | Aplicar filtros y paginación                            |
+| `usp_promocion_historial` | Consultar el historial de una promoción                 |
 
 #### Recálculo de precios
 
-| Procedimiento | Responsabilidad |
-|---|---|
-| `usp_recalculo_iniciar` | Registrar una nueva ejecución |
+| Procedimiento                   | Responsabilidad                                |
+| ------------------------------- | ---------------------------------------------- |
+| `usp_recalculo_iniciar`         | Registrar una nueva ejecución                  |
 | `usp_recalculo_tomar_pendiente` | Tomar una ejecución pendiente de forma atómica |
-| `usp_recalculo_actualizar` | Actualizar el progreso y el estado |
-| `usp_recalculo_obtener` | Consultar una ejecución determinada |
-| `usp_recalculo_activo` | Consultar la ejecución activa |
-| `usp_recalculo_listar` | Consultar el historial de ejecuciones |
+| `usp_recalculo_actualizar`      | Actualizar el progreso y el estado             |
+| `usp_recalculo_obtener`         | Consultar una ejecución determinada            |
+| `usp_recalculo_activo`          | Consultar la ejecución activa                  |
+| `usp_recalculo_listar`          | Consultar el historial de ejecuciones          |
 
 ### Índices
 
@@ -875,18 +885,18 @@ http://localhost:3000/api
 
 ### Endpoints disponibles
 
-| Método | Endpoint | Descripción |
-|---|---|---|
-| GET | `/api/health` | Verificar conexión con SQL Server |
-| GET | `/api/promociones` | Listar promociones |
-| GET | `/api/promociones/{id}` | Consultar una promoción |
-| POST | `/api/promociones` | Crear una promoción |
-| PUT | `/api/promociones/{id}` | Actualizar una promoción |
-| GET | `/api/promociones/{id}/historial` | Consultar el historial |
-| GET | `/api/recalculos` | Listar las ejecuciones |
-| POST | `/api/recalculos` | Iniciar un recálculo |
-| GET | `/api/recalculos/activo` | Consultar la ejecución activa |
-| GET | `/api/recalculos/{id}` | Consultar una ejecución |
+| Método | Endpoint                          | Descripción                       |
+| ------ | --------------------------------- | --------------------------------- |
+| GET    | `/api/health`                     | Verificar conexión con SQL Server |
+| GET    | `/api/promociones`                | Listar promociones                |
+| GET    | `/api/promociones/{id}`           | Consultar una promoción           |
+| POST   | `/api/promociones`                | Crear una promoción               |
+| PUT    | `/api/promociones/{id}`           | Actualizar una promoción          |
+| GET    | `/api/promociones/{id}/historial` | Consultar el historial            |
+| GET    | `/api/recalculos`                 | Listar las ejecuciones            |
+| POST   | `/api/recalculos`                 | Iniciar un recálculo              |
+| GET    | `/api/recalculos/activo`          | Consultar la ejecución activa     |
+| GET    | `/api/recalculos/{id}`            | Consultar una ejecución           |
 
 ### Listar promociones
 
@@ -896,13 +906,13 @@ GET /api/promociones?pagina=1&tamano_pagina=10
 
 ### Filtros disponibles
 
-| Parámetro | Valores |
-|---|---|
-| `categoria` | Nombre de la categoría |
-| `tipo` | Tipo de promoción |
-| `activo` | `true`, `false` |
-| `vigencia` | `VIGENTE`, `VENCIDA`, `PROXIMA` |
-| `pagina` | Número de página desde 1 |
+| Parámetro       | Valores                             |
+| --------------- | ----------------------------------- |
+| `categoria`     | Nombre de la categoría              |
+| `tipo`          | Tipo de promoción                   |
+| `activo`        | `true`, `false`                     |
+| `vigencia`      | `VIGENTE`, `VENCIDA`, `PROXIMA`     |
+| `pagina`        | Número de página desde 1            |
 | `tamano_pagina` | Cantidad de registros entre 1 y 100 |
 
 Ejemplo de consulta con filtros:
@@ -983,26 +993,26 @@ El procesamiento continúa en segundo plano mediante el worker.
 
 ### Códigos de respuesta HTTP
 
-| Código | Descripción |
-|---|---|
-| `200` | Consulta o actualización exitosa |
-| `201` | Recurso creado |
-| `202` | Solicitud aceptada para procesamiento asíncrono |
-| `400` | Datos inválidos o incumplimiento de reglas de negocio |
-| `404` | Recurso inexistente |
-| `409` | Conflicto de concurrencia, código duplicado o ejecución activa |
-| `500` | Error interno del servidor |
-| `503` | Base de datos no disponible |
+| Código | Descripción                                                    |
+| ------ | -------------------------------------------------------------- |
+| `200`  | Consulta o actualización exitosa                               |
+| `201`  | Recurso creado                                                 |
+| `202`  | Solicitud aceptada para procesamiento asíncrono                |
+| `400`  | Datos inválidos o incumplimiento de reglas de negocio          |
+| `404`  | Recurso inexistente                                            |
+| `409`  | Conflicto de concurrencia, código duplicado o ejecución activa |
+| `500`  | Error interno del servidor                                     |
+| `503`  | Base de datos no disponible                                    |
 
 ### Manejo de conflictos
 
 Los errores de negocio relevantes cuentan con códigos identificables por la interfaz.
 
-| Código | Descripción |
-|---|---|
-| `VERSION_CONFLICT` | La promoción fue modificada por otro usuario |
-| `DUPLICATE_CODE` | El código de promoción ya existe |
-| `RECALCULATION_IN_PROGRESS` | Existe un recálculo pendiente o en curso |
+| Código                      | Descripción                                  |
+| --------------------------- | -------------------------------------------- |
+| `VERSION_CONFLICT`          | La promoción fue modificada por otro usuario |
+| `DUPLICATE_CODE`            | El código de promoción ya existe             |
+| `RECALCULATION_IN_PROGRESS` | Existe un recálculo pendiente o en curso     |
 
 ---
 
@@ -1022,12 +1032,12 @@ Nombre del paquete:
 
 ### Componentes incluidos
 
-| Componente | Responsabilidad |
-|---|---|
-| `Button` | Botones reutilizables |
-| `StatusBadge` | Representación visual de estados |
-| `DataTable<T>` | Tabla genérica tipada |
-| `BrandIcon` | Identidad visual mediante SVG |
+| Componente     | Responsabilidad                  |
+| -------------- | -------------------------------- |
+| `Button`       | Botones reutilizables            |
+| `StatusBadge`  | Representación visual de estados |
+| `DataTable<T>` | Tabla genérica tipada            |
+| `BrandIcon`    | Identidad visual mediante SVG    |
 
 ### Compilación
 
@@ -1053,11 +1063,7 @@ packages/ui-kit/dist/
 La aplicación utiliza el kit mediante el nombre del paquete registrado en npm Workspaces.
 
 ```tsx
-import {
-  Button,
-  StatusBadge,
-  DataTable,
-} from "@promociones/ui-kit";
+import { Button, StatusBadge, DataTable } from "@promociones/ui-kit";
 ```
 
 Los estilos se consumen mediante la exportación correspondiente.
@@ -1110,12 +1116,12 @@ Abrir en el navegador:
 
 Dentro de la sección `Mercado/Componentes` se encuentran las siguientes historias.
 
-| Historia | Contenido |
-|---|---|
-| Botones | Variantes de botones |
-| Estados | Representación visual de estados |
-| Tabla | Ejemplo de tabla genérica |
-| Logo | Visualización del componente SVG |
+| Historia | Contenido                        |
+| -------- | -------------------------------- |
+| Botones  | Variantes de botones             |
+| Estados  | Representación visual de estados |
+| Tabla    | Ejemplo de tabla genérica        |
+| Logo     | Visualización del componente SVG |
 
 ### Generar la versión estática
 
@@ -1151,7 +1157,7 @@ tests/promociones.test.ts
 
 ### Casos incluidos
 
-Actualmente se incluyen 16 casos de prueba.
+Actualmente se incluyen 24 casos de prueba.
 
 #### Validaciones de promociones
 
@@ -1181,7 +1187,9 @@ Actualmente se incluyen 16 casos de prueba.
 - Rechazo de solicitudes sin confirmación válida.
 - Aceptación de solicitudes confirmadas.
 
-Las pruebas actuales cubren los esquemas de validación. Las operaciones transaccionales y los conflictos reales entre conexiones a SQL Server requieren pruebas de integración adicionales.
+También se verifican la versión obligatoria al editar, los campos de auditoría reservados al servidor, los límites de tope y compra mínima, la correspondencia entre tipo y parámetros, el filtro de inactivas, los estados válidos y la confirmación booleana.
+
+Vitest verifica los esquemas de validación sin conectarse a SQL Server. Las pruebas de integración se realizaron por separado en un entorno temporal. Los escenarios de la sección 13 permiten repetir la comprobación manualmente.
 
 ### Verificar el tipado
 
@@ -1213,7 +1221,15 @@ La compilación general incluye el kit de componentes, el worker y la aplicació
 
 ## 13. Pruebas funcionales
 
-Los siguientes escenarios permiten verificar manualmente las principales funcionalidades del sistema.
+Para una demostración breve, crear una promoción, editarla en dos pestañas y revisar el historial. Después, iniciar un recálculo y recargar la página mientras avanza. Estos pasos crean registros de prueba. Usar un código nuevo en cada demostración.
+
+### Verificación realizada antes de la entrega
+
+- Se ejecutaron los siete scripts en una instancia aislada de SQL Server 2022. La carga inicial produjo 20 promociones, 23 registros de auditoría y 5 ejecuciones.
+- Se probaron los cuatro tipos de promoción mediante la API. Ante dos ediciones con la misma versión, solo se guardó una y la otra devolvió HTTP 409.
+- Con dos solicitudes simultáneas de recálculo, una devolvió HTTP 202 y la otra HTTP 409.
+- En Chrome se comprobó la validación del formulario, la recarga tras un conflicto, el historial y la recuperación del progreso al actualizar la página.
+- Para verificar ambos desenlaces se usaron 6 segundos de duración y probabilidades de fallo de 0 y 1 en el worker temporal. La configuración de desarrollo conserva 60 segundos y una probabilidad de 0.2.
 
 ### Escenario 1. Crear una promoción
 
@@ -1432,8 +1448,8 @@ La prevención se realiza en diferentes niveles:
 
 1. La interfaz controla la disponibilidad de la acción.
 2. El backend gestiona las respuestas de conflicto.
-3. El procedimiento almacenado valida la existencia de una ejecución abierta.
-4. Un índice único filtrado protege la integridad en SQL Server.
+3. Un índice único filtrado en SQL Server impide insertar una segunda ejecución abierta.
+4. El procedimiento captura la infracción de unicidad y devuelve el error de negocio 51002.
 
 La base de datos mantiene la restricción ante solicitudes concurrentes, incluso cuando provienen de diferentes clientes.
 
@@ -1466,7 +1482,7 @@ Vite permite generar una distribución consumible por otras aplicaciones y TypeS
 La aplicación configura Next.js con:
 
 ```ts
-output: "standalone"
+output: "standalone";
 ```
 
 Esta opción permite generar una distribución preparada para ejecutarse con Node.js y facilita la construcción de imágenes Docker mediante compilación multietapa.
@@ -1566,14 +1582,14 @@ production
 
 ### Configuración general
 
-| Variable | Local | QA | Producción |
-|---|---|---|---|
-| `APP_ENV` | `local` | `qa` | `production` |
-| `DB_SERVER` | Servidor local | Servidor QA | Servidor productivo |
-| `DB_ENCRYPT` | `true` | `true` | `true` |
-| `DB_TRUST_CERTIFICATE` | `true` | `false` | `false` |
-| `DB_PASSWORD` | Variable local | Secreto del ambiente | Secreto del ambiente |
-| `AUDIT_USER` | Usuario de prueba | Usuario configurado | Usuario configurado |
+| Variable               | Local             | QA                   | Producción           |
+| ---------------------- | ----------------- | -------------------- | -------------------- |
+| `APP_ENV`              | `local`           | `qa`                 | `production`         |
+| `DB_SERVER`            | Servidor local    | Servidor QA          | Servidor productivo  |
+| `DB_ENCRYPT`           | `true`            | `true`               | `true`               |
+| `DB_TRUST_CERTIFICATE` | `true`            | `false`              | `false`              |
+| `DB_PASSWORD`          | Variable local    | Secreto del ambiente | Secreto del ambiente |
+| `AUDIT_USER`           | Usuario de prueba | Usuario configurado  | Usuario configurado  |
 
 Los archivos de configuración son validados mediante Zod.
 
@@ -1587,33 +1603,33 @@ El proyecto se entrega preparado para ejecutar la configuración local. Los ambi
 
 Todos los comandos se ejecutan desde la raíz del repositorio.
 
-| Comando | Descripción |
-|---|---|
-| `npm ci` | Instalar dependencias |
-| `npm run dev` | Compilar el kit e iniciar la aplicación web |
-| `npm run dev:worker` | Iniciar el worker |
-| `npm run build` | Compilar el proyecto completo |
-| `npm run build:kit` | Compilar el kit de componentes |
-| `npm run build:worker` | Compilar el worker |
-| `npm run typecheck` | Verificar el tipado de los proyectos |
-| `npm run lint` | Ejecutar ESLint sobre la aplicación web |
-| `npm run format` | Aplicar formato mediante Prettier |
-| `npm run format:check` | Verificar el formato del código |
-| `npm test` | Ejecutar las pruebas automatizadas |
-| `npm run storybook` | Iniciar Storybook |
+| Comando                   | Descripción                                   |
+| ------------------------- | --------------------------------------------- |
+| `npm ci`                  | Instalar dependencias                         |
+| `npm run dev`             | Compilar el kit e iniciar la aplicación web   |
+| `npm run dev:worker`      | Iniciar el worker                             |
+| `npm run build`           | Compilar el proyecto completo                 |
+| `npm run build:kit`       | Compilar el kit de componentes                |
+| `npm run build:worker`    | Compilar el worker                            |
+| `npm run typecheck`       | Verificar el tipado de los proyectos          |
+| `npm run lint`            | Ejecutar ESLint sobre la aplicación web       |
+| `npm run format`          | Aplicar formato mediante Prettier             |
+| `npm run format:check`    | Verificar el formato del código               |
+| `npm test`                | Ejecutar las pruebas automatizadas            |
+| `npm run storybook`       | Iniciar Storybook                             |
 | `npm run build:storybook` | Generar la distribución estática de Storybook |
 
 ### Comandos Docker
 
-| Comando | Descripción |
-|---|---|
-| `docker compose up -d` | Levantar SQL Server |
-| `docker compose ps` | Consultar el estado de los servicios |
-| `docker compose logs -f sqlserver` | Consultar los registros de SQL Server |
-| `docker compose --profile completo up -d --build` | Construir e iniciar la solución completa |
-| `docker compose --profile completo ps` | Consultar todos los contenedores |
+| Comando                                                | Descripción                                |
+| ------------------------------------------------------ | ------------------------------------------ |
+| `docker compose up -d`                                 | Levantar SQL Server                        |
+| `docker compose ps`                                    | Consultar el estado de los servicios       |
+| `docker compose logs -f sqlserver`                     | Consultar los registros de SQL Server      |
+| `docker compose --profile completo up -d --build`      | Construir e iniciar la solución completa   |
+| `docker compose --profile completo ps`                 | Consultar todos los contenedores           |
 | `docker compose --profile completo logs -f web worker` | Consultar registros de aplicación y worker |
-| `docker compose --profile completo down` | Detener la solución completa |
+| `docker compose --profile completo down`               | Detener la solución completa               |
 
 ---
 
@@ -1727,15 +1743,15 @@ También se incorporaron los puntos adicionales relacionados con Storybook, Vite
 
 ### Pendientes y limitaciones actuales
 
-| Pendiente | Motivo |
-|---|---|
-| Pruebas de integración con SQL Server | Se priorizaron las validaciones unitarias y los escenarios funcionales |
-| Pruebas de extremo a extremo con Playwright | Requieren preparar escenarios completos de navegador y base de datos |
-| Inicialización automática del esquema SQL | Se mantuvieron scripts numerados para facilitar su ejecución y revisión individual |
-| Recuperación automática de ejecuciones interrumpidas abruptamente | Requiere mecanismos adicionales de detección de trabajos abandonados |
-| Evaluación completa de accesibilidad | Se requiere validar la interfaz con herramientas especializadas y lectores de pantalla |
-| Integración y despliegue continuo | El alcance se centró en la ejecución local reproducible |
-| Despliegue efectivo de QA y producción | Se implementó la configuración por ambiente sin provisionar infraestructura externa |
+| Pendiente                                                             | Motivo                                                                                     |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Incorporar pruebas de integración con SQL Server al repositorio       | Para ejecutarlas automáticamente se necesita una instancia aislada con datos reproducibles |
+| Incorporar pruebas de extremo a extremo con Playwright al repositorio | La verificación en Chrome se realizó con un entorno temporal de pruebas                    |
+| Inicialización automática del esquema SQL                             | Se mantuvieron scripts numerados para facilitar su ejecución y revisión individual         |
+| Recuperación automática de ejecuciones interrumpidas abruptamente     | Requiere mecanismos adicionales de detección de trabajos abandonados                       |
+| Evaluación completa de accesibilidad                                  | Se requiere validar la interfaz con herramientas especializadas y lectores de pantalla     |
+| Integración y despliegue continuo                                     | El alcance se centró en la ejecución local reproducible                                    |
+| Despliegue efectivo de QA y producción                                | Se implementó la configuración por ambiente sin provisionar infraestructura externa        |
 
 ### Mejoras propuestas para producción
 
@@ -1851,6 +1867,7 @@ Las principales áreas en las que utilicé estas herramientas fueron las siguien
 - Análisis de errores de configuración y ejecución.
 - Apoyo en la configuración de Docker y Docker Compose.
 - Redacción y organización de la documentación técnica.
+- Revisión final con Codex, corrección de la importación de la fuente y pruebas de integración en una instancia temporal de SQL Server y Chrome.
 
 El uso de estas herramientas incluyó explicaciones técnicas, propuestas de solución y generación de fragmentos y archivos de código.
 

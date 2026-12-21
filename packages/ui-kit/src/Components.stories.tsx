@@ -1,9 +1,4 @@
-import {
-  Button,
-  StatusBadge,
-  DataTable,
-  BrandIcon,
-} from "./index";
+import { Button, StatusBadge, DataTable, BrandIcon } from "./index";
 
 export default {
   title: "Mercado/Componentes",
@@ -20,21 +15,13 @@ export const Botones = {
     >
       <Button>Guardar</Button>
 
-      <Button variant="secondary">
-        Cancelar
-      </Button>
+      <Button variant="secondary">Cancelar</Button>
 
-      <Button variant="danger">
-        Desactivar
-      </Button>
+      <Button variant="danger">Desactivar</Button>
 
-      <Button loading>
-        Guardando
-      </Button>
+      <Button loading>Guardando</Button>
 
-      <Button disabled>
-        Deshabilitado
-      </Button>
+      <Button disabled>Deshabilitado</Button>
     </div>
   ),
 };
@@ -89,13 +76,7 @@ export const Tabla = {
         {
           key: "estado",
           header: "Estado",
-          render: (row) => (
-            <StatusBadge
-              status={
-                row.activo ? "ACTIVA" : "INACTIVA"
-              }
-            />
-          ),
+          render: (row) => <StatusBadge status={row.activo ? "ACTIVA" : "INACTIVA"} />,
         },
       ]}
     />
@@ -103,7 +84,5 @@ export const Tabla = {
 };
 
 export const Logo = {
-  render: () => (
-    <BrandIcon width={80} height={80} />
-  ),
+  render: () => <BrandIcon width={80} height={80} />,
 };

@@ -16,30 +16,13 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import {
-  Button,
-  DataTable,
-  StatusBadge,
-  type Column,
-} from "@promociones/ui-kit";
+import { Button, DataTable, StatusBadge, type Column } from "@promociones/ui-kit";
 
-import {
-  apiFetch,
-  getErrorMessage,
-} from "@/lib/api";
+import { apiFetch, getErrorMessage } from "@/lib/api";
 
-import {
-  categorias,
-  tiposPromocion,
-  formatBenefit,
-  formatDate,
-} from "@/lib/format";
+import { categorias, tiposPromocion, formatBenefit, formatDate } from "@/lib/format";
 
-import type {
-  Promocion,
-  PromocionesResponse,
-  Filtros,
-} from "@/types/frontend.types";
+import type { Promocion, PromocionesResponse, Filtros } from "@/types/frontend.types";
 
 import Pagination from "./Pagination";
 import PromocionForm from "./PromocionForm";
@@ -66,14 +49,11 @@ export default function Promociones() {
 
   const [tamanoPagina, setTamanoPagina] = useState(10);
 
-  const [filtros, setFiltros] =
-    useState<Filtros>(filtrosIniciales);
+  const [filtros, setFiltros] = useState<Filtros>(filtrosIniciales);
 
-  const [formulario, setFormulario] =
-    useState<Promocion | "nueva" | null>(null);
+  const [formulario, setFormulario] = useState<Promocion | "nueva" | null>(null);
 
-  const [historial, setHistorial] =
-    useState<Promocion | null>(null);
+  const [historial, setHistorial] = useState<Promocion | null>(null);
 
   const [mensaje, setMensaje] = useState("");
 
@@ -88,12 +68,7 @@ export default function Promociones() {
     }
   });
 
-  const {
-    data,
-    error,
-    isLoading,
-    mutate,
-  } = useSWR<PromocionesResponse>(
+  const { data, error, isLoading, mutate } = useSWR<PromocionesResponse>(
     `promociones?${params.toString()}`,
     (url: string) => apiFetch<PromocionesResponse>(url),
     {
@@ -101,10 +76,7 @@ export default function Promociones() {
     },
   );
 
-  function cambiarFiltro(
-    campo: keyof Filtros,
-    valor: string,
-  ) {
+  function cambiarFiltro(campo: keyof Filtros, valor: string) {
     setFiltros((actual) => ({
       ...actual,
       [campo]: valor,
@@ -143,10 +115,7 @@ export default function Promociones() {
 
         return (
           <div className={styles.promoInfo}>
-            <div
-              className={styles.promoIcon}
-              data-type={promo.tipo}
-            >
+            <div className={styles.promoIcon} data-type={promo.tipo}>
               <Icon size={19} />
             </div>
 
@@ -204,11 +173,7 @@ export default function Promociones() {
       key: "activo",
       header: "Estado",
 
-      render: (promo) => (
-        <StatusBadge
-          status={promo.activo ? "ACTIVA" : "INACTIVA"}
-        />
-      ),
+      render: (promo) => <StatusBadge status={promo.activo ? "ACTIVA" : "INACTIVA"} />,
     },
 
     {
@@ -249,9 +214,7 @@ export default function Promociones() {
         <div>
           <h1>Promociones</h1>
 
-          <p>
-            Administra las ofertas, descuentos y precios especiales.
-          </p>
+          <p>Administra las ofertas, descuentos y precios especiales.</p>
         </div>
 
         <Button
@@ -266,10 +229,7 @@ export default function Promociones() {
       </div>
 
       {mensaje && (
-        <div
-          className={styles.success}
-          role="status"
-        >
+        <div className={styles.success} role="status">
           <CheckCircle2 size={19} />
           {mensaje}
         </div>
@@ -285,20 +245,12 @@ export default function Promociones() {
           <select
             aria-label="Filtrar por categoría"
             value={filtros.categoria}
-            onChange={(event) =>
-              cambiarFiltro(
-                "categoria",
-                event.target.value,
-              )
-            }
+            onChange={(event) => cambiarFiltro("categoria", event.target.value)}
           >
             <option value="">Categoría</option>
 
             {categorias.map((categoria) => (
-              <option
-                key={categoria}
-                value={categoria}
-              >
+              <option key={categoria} value={categoria}>
                 {categoria}
               </option>
             ))}
@@ -307,27 +259,21 @@ export default function Promociones() {
           <select
             aria-label="Filtrar por tipo"
             value={filtros.tipo}
-            onChange={(event) =>
-              cambiarFiltro("tipo", event.target.value)
-            }
+            onChange={(event) => cambiarFiltro("tipo", event.target.value)}
           >
             <option value="">Tipo de promoción</option>
 
-            {Object.entries(tiposPromocion).map(
-              ([key, value]) => (
-                <option key={key} value={key}>
-                  {value}
-                </option>
-              ),
-            )}
+            {Object.entries(tiposPromocion).map(([key, value]) => (
+              <option key={key} value={key}>
+                {value}
+              </option>
+            ))}
           </select>
 
           <select
             aria-label="Filtrar por estado"
             value={filtros.activo}
-            onChange={(event) =>
-              cambiarFiltro("activo", event.target.value)
-            }
+            onChange={(event) => cambiarFiltro("activo", event.target.value)}
           >
             <option value="">Estado</option>
             <option value="true">Activa</option>
@@ -337,12 +283,7 @@ export default function Promociones() {
           <select
             aria-label="Filtrar por vigencia"
             value={filtros.vigencia}
-            onChange={(event) =>
-              cambiarFiltro(
-                "vigencia",
-                event.target.value,
-              )
-            }
+            onChange={(event) => cambiarFiltro("vigencia", event.target.value)}
           >
             <option value="">Vigencia</option>
             <option value="VIGENTE">Vigente</option>
@@ -364,10 +305,7 @@ export default function Promociones() {
           <div className={styles.error} role="alert">
             {getErrorMessage(error)}
 
-            <Button
-              variant="secondary"
-              onClick={() => void mutate()}
-            >
+            <Button variant="secondary" onClick={() => void mutate()}>
               Reintentar
             </Button>
           </div>
@@ -398,22 +336,13 @@ export default function Promociones() {
 
       {formulario && (
         <PromocionForm
-          promocion={
-            formulario === "nueva"
-              ? null
-              : formulario
-          }
+          promocion={formulario === "nueva" ? null : formulario}
           onClose={() => setFormulario(null)}
           onSuccess={guardarExitoso}
         />
       )}
 
-      {historial && (
-        <Historial
-          promocion={historial}
-          onClose={() => setHistorial(null)}
-        />
-      )}
+      {historial && <Historial promocion={historial} onClose={() => setHistorial(null)} />}
     </>
   );
 }

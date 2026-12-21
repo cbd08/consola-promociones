@@ -1,12 +1,6 @@
-import type {
-  EstadoRecalculo,
-  Paginacion,
-  Vigencia,
-} from "./database.types";
+import type { EstadoRecalculo, Paginacion, Vigencia } from "./database.types";
 
-import type {
-  PromocionInput,
-} from "@/schemas/promocion.schema";
+import type { PromocionInput } from "@/schemas/promocion.schema";
 
 export type Promocion = PromocionInput & {
   id: number;

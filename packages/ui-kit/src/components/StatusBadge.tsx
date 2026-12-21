@@ -25,17 +25,10 @@ const labels: Record<Status, string> = {
   PROXIMA: "Próxima",
 };
 
-export function StatusBadge({
-  status,
-}: StatusBadgeProps) {
+export function StatusBadge({ status }: StatusBadgeProps) {
   return (
-    <span
-      className={`ui-badge ui-badge-${status.toLowerCase()}`}
-    >
-      <span
-        className="ui-badge-dot"
-        aria-hidden="true"
-      />
+    <span className={`ui-badge ui-badge-${status.toLowerCase()}`}>
+      <span className="ui-badge-dot" aria-hidden="true" />
 
       {labels[status]}
     </span>

@@ -1,10 +1,6 @@
-import type {
-  TipoPromocion,
-} from "@/types/database.types";
+import type { TipoPromocion } from "@/types/database.types";
 
-import type {
-  Promocion,
-} from "@/types/frontend.types";
+import type { Promocion } from "@/types/frontend.types";
 
 export const categorias = [
   "Alimentos",
@@ -54,18 +50,14 @@ export function formatDuration(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
   const remaining = seconds % 60;
 
-  return `${String(minutes).padStart(2, "0")}:${String(
-    remaining,
-  ).padStart(2, "0")}`;
+  return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
 }
 
 export function formatBenefit(promo: Promocion): string {
   switch (promo.tipo) {
     case "PORCENTAJE":
       return promo.parametros.tope
-        ? `${promo.parametros.porcentaje}% · Tope ${formatCurrency(
-            promo.parametros.tope,
-          )}`
+        ? `${promo.parametros.porcentaje}% · Tope ${formatCurrency(promo.parametros.tope)}`
         : `${promo.parametros.porcentaje}%`;
 
     case "MONTO_FIJO":

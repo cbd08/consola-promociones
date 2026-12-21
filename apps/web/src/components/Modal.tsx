@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
 import { X } from "lucide-react";
 
@@ -62,12 +57,7 @@ export default function Modal({
           {description && <p>{description}</p>}
         </div>
 
-        <Button
-          variant="ghost"
-          onClick={onClose}
-          disabled={locked}
-          aria-label="Cerrar ventana"
-        >
+        <Button variant="ghost" onClick={onClose} disabled={locked} aria-label="Cerrar ventana">
           <X size={20} />
         </Button>
       </div>

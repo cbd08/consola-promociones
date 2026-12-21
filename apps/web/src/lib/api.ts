@@ -9,10 +9,7 @@ export class ApiClientError extends Error {
   }
 }
 
-export async function apiFetch<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
+export async function apiFetch<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`/api/${endpoint}`, {
     cache: "no-store",
     ...options,
@@ -31,10 +28,7 @@ export async function apiFetch<T>(
   return result.data as T;
 }
 
-export function apiPost<T>(
-  endpoint: string,
-  body: unknown,
-): Promise<T> {
+export function apiPost<T>(endpoint: string, body: unknown): Promise<T> {
   return apiFetch<T>(endpoint, {
     method: "POST",
     headers: {
@@ -44,10 +38,7 @@ export function apiPost<T>(
   });
 }
 
-export function apiPut<T>(
-  endpoint: string,
-  body: unknown,
-): Promise<T> {
+export function apiPut<T>(endpoint: string, body: unknown): Promise<T> {
   return apiFetch<T>(endpoint, {
     method: "PUT",
     headers: {

@@ -2,32 +2,15 @@
 
 import useSWR from "swr";
 
-import {
-  History,
-  ArrowRight,
-} from "lucide-react";
+import { History, ArrowRight } from "lucide-react";
 
-import {
-  Button,
-  StatusBadge,
-} from "@promociones/ui-kit";
+import { Button, StatusBadge } from "@promociones/ui-kit";
 
-import {
-  apiFetch,
-  getErrorMessage,
-} from "@/lib/api";
+import { apiFetch, getErrorMessage } from "@/lib/api";
 
-import {
-  formatDateTime,
-  formatDate,
-  formatBenefit,
-  tiposPromocion,
-} from "@/lib/format";
+import { formatDateTime, formatDate, formatBenefit, tiposPromocion } from "@/lib/format";
 
-import type {
-  HistorialPromocion,
-  Promocion,
-} from "@/types/frontend.types";
+import type { HistorialPromocion, Promocion } from "@/types/frontend.types";
 
 import Modal from "./Modal";
 
@@ -38,9 +21,7 @@ interface Props {
   onClose: () => void;
 }
 
-function obtenerCampos(
-  promocion: Promocion,
-): Record<string, string> {
+function obtenerCampos(promocion: Promocion): Record<string, string> {
   return {
     Código: promocion.codigo,
     Nombre: promocion.nombre,
@@ -53,30 +34,17 @@ function obtenerCampos(
   };
 }
 
-export default function Historial({
-  promocion,
-  onClose,
-}: Props) {
-  const {
-    data,
-    error,
-    isLoading,
-    mutate,
-  } = useSWR<HistorialPromocion[]>(
+export default function Historial({ promocion, onClose }: Props) {
+  const { data, error, isLoading, mutate } = useSWR<HistorialPromocion[]>(
     `promociones/${promocion.id}/historial`,
-    (url: string) =>
-      apiFetch<HistorialPromocion[]>(url),
+    (url: string) => apiFetch<HistorialPromocion[]>(url),
     {
       shouldRetryOnError: false,
     },
   );
 
   return (
-    <Modal
-      title="Historial de cambios"
-      description={promocion.nombre}
-      onClose={onClose}
-    >
+    <Modal title="Historial de cambios" description={promocion.nombre} onClose={onClose}>
       <div className={styles.modalBody}>
         {isLoading && <p>Cargando historial...</p>}
 
@@ -84,54 +52,35 @@ export default function Historial({
           <div className={styles.error} role="alert">
             {getErrorMessage(error)}
 
-            <Button
-              variant="secondary"
-              onClick={() => void mutate()}
-            >
+            <Button variant="secondary" onClick={() => void mutate()}>
               Reintentar
             </Button>
           </div>
         )}
 
-        {data?.length === 0 && (
-          <p>Esta promoción no tiene cambios registrados.</p>
-        )}
+        {data?.length === 0 && <p>Esta promoción no tiene cambios registrados.</p>}
 
         {data?.map((registro) => {
           const anteriores = registro.valores_anteriores
             ? obtenerCampos(registro.valores_anteriores)
             : {};
 
-          const nuevos = obtenerCampos(
-            registro.valores_nuevos,
-          );
+          const nuevos = obtenerCampos(registro.valores_nuevos);
 
           const cambios = Object.entries(nuevos).filter(
-            ([campo, valor]) =>
-              anteriores[campo] !== valor,
+            ([campo, valor]) => anteriores[campo] !== valor,
           );
 
           return (
-            <article
-              key={registro.id}
-              className={styles.historyItem}
-            >
+            <article key={registro.id} className={styles.historyItem}>
               <div className={styles.historyHeader}>
                 <History size={18} />
 
                 <strong>
-                  {registro.operacion === "CREAR"
-                    ? "Promoción creada"
-                    : "Promoción modificada"}
+                  {registro.operacion === "CREAR" ? "Promoción creada" : "Promoción modificada"}
                 </strong>
 
-                <StatusBadge
-                  status={
-                    registro.valores_nuevos.activo
-                      ? "ACTIVA"
-                      : "INACTIVA"
-                  }
-                />
+                <StatusBadge status={registro.valores_nuevos.activo ? "ACTIVA" : "INACTIVA"} />
               </div>
 
               <p className={styles.historyMeta}>
@@ -141,10 +90,7 @@ export default function Historial({
               </p>
 
               {cambios.map(([campo, valor]) => (
-                <div
-                  key={campo}
-                  className={styles.historyChange}
-                >
+                <div key={campo} className={styles.historyChange}>
                   <strong>{campo}</strong>
 
                   <div>
@@ -152,10 +98,7 @@ export default function Historial({
                       <>
                         <del>{anteriores[campo]}</del>
 
-                        <ArrowRight
-                          size={15}
-                          aria-label="Cambió a"
-                        />
+                        <ArrowRight size={15} aria-label="Cambió a" />
                       </>
                     )}
 
@@ -164,19 +107,14 @@ export default function Historial({
                 </div>
               ))}
 
-              {cambios.length === 0 && (
-                <small>Sin cambios en los campos visibles.</small>
-              )}
+              {cambios.length === 0 && <small>Sin cambios en los campos visibles.</small>}
             </article>
           );
         })}
       </div>
 
       <div className={styles.modalFooter}>
-        <Button
-          variant="secondary"
-          onClick={onClose}
-        >
+        <Button variant="secondary" onClick={onClose}>
           Cerrar
         </Button>
       </div>

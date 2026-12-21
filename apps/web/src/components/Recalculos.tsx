@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  useState,
-  useRef,
-} from "react";
+import { useState, useRef } from "react";
 
 import useSWR from "swr";
 
@@ -18,29 +15,13 @@ import {
   Activity,
 } from "lucide-react";
 
-import {
-  Button,
-  StatusBadge,
-  DataTable,
-  type Column,
-} from "@promociones/ui-kit";
+import { Button, StatusBadge, DataTable, type Column } from "@promociones/ui-kit";
 
-import {
-  apiFetch,
-  apiPost,
-  getErrorMessage,
-} from "@/lib/api";
+import { apiFetch, apiPost, getErrorMessage } from "@/lib/api";
 
-import {
-  formatDateTime,
-  formatDuration,
-} from "@/lib/format";
+import { formatDateTime, formatDuration } from "@/lib/format";
 
-import type {
-  Recalculo,
-  RecalculosResponse,
-  ResultadoRecalculo,
-} from "@/types/frontend.types";
+import type { Recalculo, RecalculosResponse, ResultadoRecalculo } from "@/types/frontend.types";
 
 import Modal from "./Modal";
 import Pagination from "./Pagination";
@@ -50,23 +31,17 @@ import styles from "./console.module.css";
 export default function Recalculos() {
   const [pagina, setPagina] = useState(1);
 
-  const [tamanoPagina, setTamanoPagina] =
-    useState(10);
+  const [tamanoPagina, setTamanoPagina] = useState(10);
 
-  const [confirmacion, setConfirmacion] =
-    useState(false);
+  const [confirmacion, setConfirmacion] = useState(false);
 
-  const [iniciando, setIniciando] =
-    useState(false);
+  const [iniciando, setIniciando] = useState(false);
 
-  const [mensajeError, setMensajeError] =
-    useState("");
+  const [mensajeError, setMensajeError] = useState("");
 
-  const [resultado, setResultado] =
-    useState<Recalculo | null>(null);
+  const [resultado, setResultado] = useState<Recalculo | null>(null);
 
-  const [idSeguimiento, setIdSeguimiento] =
-    useState<number | null>(null);
+  const [idSeguimiento, setIdSeguimiento] = useState<number | null>(null);
 
   const idFinalizado = useRef<number | null>(null);
 
@@ -77,8 +52,7 @@ export default function Recalculos() {
     mutate: actualizarHistorial,
   } = useSWR<RecalculosResponse>(
     `recalculos?pagina=${pagina}&tamano_pagina=${tamanoPagina}`,
-    (url: string) =>
-      apiFetch<RecalculosResponse>(url),
+    (url: string) => apiFetch<RecalculosResponse>(url),
     {
       shouldRetryOnError: false,
     },
@@ -91,11 +65,9 @@ export default function Recalculos() {
     isLoading: buscandoActivo,
   } = useSWR<Recalculo | null>(
     "recalculos/activo",
-    (url: string) =>
-      apiFetch<Recalculo | null>(url),
+    (url: string) => apiFetch<Recalculo | null>(url),
     {
-      refreshInterval: (value) =>
-        value ? 2000 : 10000,
+      refreshInterval: (value) => (value ? 2000 : 10000),
 
       dedupingInterval: 1000,
 
@@ -112,19 +84,15 @@ export default function Recalculos() {
   const {
     data: seguimiento,
     error: errorSeguimiento,
+    mutate: actualizarSeguimiento,
   } = useSWR<Recalculo>(
-    idSeguimiento
-      ? `recalculos/${idSeguimiento}`
-      : null,
+    idSeguimiento ? `recalculos/${idSeguimiento}` : null,
 
     (url: string) => apiFetch<Recalculo>(url),
 
     {
       refreshInterval: (value) => {
-        if (
-          value?.estado === "OK" ||
-          value?.estado === "ERROR"
-        ) {
+        if (value?.estado === "OK" || value?.estado === "ERROR") {
           return 0;
         }
 
@@ -134,14 +102,9 @@ export default function Recalculos() {
       dedupingInterval: 1000,
 
       onSuccess: (value) => {
-        const finalizado =
-          value.estado === "OK" ||
-          value.estado === "ERROR";
+        const finalizado = value.estado === "OK" || value.estado === "ERROR";
 
-        if (
-          finalizado &&
-          idFinalizado.current !== value.id
-        ) {
+        if (finalizado && idFinalizado.current !== value.id) {
           idFinalizado.current = value.id;
 
           setResultado(value);
@@ -156,15 +119,9 @@ export default function Recalculos() {
     },
   );
 
-  const ejecucion =
-    seguimiento?.id === idSeguimiento
-      ? seguimiento
-      : activo;
+  const ejecucion = seguimiento?.id === idSeguimiento ? seguimiento : activo;
 
-  const enProceso =
-    iniciando ||
-    idSeguimiento !== null ||
-    Boolean(activo);
+  const enProceso = iniciando || idSeguimiento !== null || Boolean(activo);
 
   async function iniciar() {
     setIniciando(true);
@@ -172,13 +129,9 @@ export default function Recalculos() {
     setResultado(null);
 
     try {
-      const nueva =
-        await apiPost<ResultadoRecalculo>(
-          "recalculos",
-          {
-            confirmar: true,
-          },
-        );
+      const nueva = await apiPost<ResultadoRecalculo>("recalculos", {
+        confirmar: true,
+      });
 
       setIdSeguimiento(nueva.id);
 
@@ -186,10 +139,7 @@ export default function Recalculos() {
 
       setPagina(1);
 
-      await Promise.all([
-        actualizarActivo(),
-        actualizarHistorial(),
-      ]);
+      await Promise.all([actualizarActivo(), actualizarHistorial()]);
     } catch (error) {
       setMensajeError(getErrorMessage(error));
 
@@ -206,17 +156,14 @@ export default function Recalculos() {
       key: "id",
       header: "Ejecución",
 
-      render: (row) => (
-        <strong>#{row.id}</strong>
-      ),
+      render: (row) => <strong>#{row.id}</strong>,
     },
 
     {
       key: "inicio",
       header: "Fecha de inicio",
 
-      render: (row) =>
-        formatDateTime(row.inicio),
+      render: (row) => formatDateTime(row.inicio),
     },
 
     {
@@ -230,9 +177,7 @@ export default function Recalculos() {
       key: "estado",
       header: "Estado",
 
-      render: (row) => (
-        <StatusBadge status={row.estado} />
-      ),
+      render: (row) => <StatusBadge status={row.estado} />,
     },
 
     {
@@ -241,11 +186,7 @@ export default function Recalculos() {
 
       render: (row) => (
         <div className={styles.miniProgress}>
-          <progress
-            value={row.progreso}
-            max={100}
-            aria-label={`Progreso de ejecución ${row.id}`}
-          />
+          <progress value={row.progreso} max={100} aria-label={`Progreso de ejecución ${row.id}`} />
 
           <span>{row.progreso}%</span>
         </div>
@@ -256,29 +197,21 @@ export default function Recalculos() {
       key: "productos",
       header: "Productos",
 
-      render: (row) =>
-        row.productos_procesados.toLocaleString(
-          "es-CO",
-        ),
+      render: (row) => row.productos_procesados.toLocaleString("es-CO"),
     },
 
     {
       key: "duracion",
       header: "Duración",
 
-      render: (row) =>
-        formatDuration(row.duracion_segundos),
+      render: (row) => formatDuration(row.duracion_segundos),
     },
 
     {
       key: "mensaje",
       header: "Resultado",
 
-      render: (row) => (
-        <span className={styles.resultMessage}>
-          {row.mensaje ?? "Sin mensaje"}
-        </span>
-      ),
+      render: (row) => <span className={styles.resultMessage}>{row.mensaje ?? "Sin mensaje"}</span>,
     },
   ];
 
@@ -288,37 +221,21 @@ export default function Recalculos() {
         <div>
           <h1>Recálculo de precios</h1>
 
-          <p>
-            Inicia y supervisa la actualización de precios
-            de todas las tiendas.
-          </p>
+          <p>Inicia y supervisa la actualización de precios de todas las tiendas.</p>
         </div>
 
         <Button
           onClick={() => setConfirmacion(true)}
-          disabled={
-            enProceso ||
-            buscandoActivo ||
-            Boolean(errorActivo)
-          }
+          disabled={enProceso || buscandoActivo || Boolean(errorActivo)}
         >
-          {enProceso ? (
-            <RefreshCw size={18} />
-          ) : (
-            <Play size={18} />
-          )}
+          {enProceso ? <RefreshCw size={18} /> : <Play size={18} />}
 
-          {enProceso
-            ? "Proceso en curso"
-            : "Iniciar recálculo"}
+          {enProceso ? "Proceso en curso" : "Iniciar recálculo"}
         </Button>
       </div>
 
       {mensajeError && (
-        <div
-          className={styles.error}
-          role="alert"
-        >
+        <div className={styles.error} role="alert">
           <AlertTriangle size={18} />
           {mensajeError}
         </div>
@@ -327,10 +244,12 @@ export default function Recalculos() {
       {(errorActivo || errorSeguimiento) && (
         <div className={styles.error} role="alert">
           No se pudo consultar el estado del proceso.
-
           <Button
             variant="secondary"
-            onClick={() => void actualizarActivo()}
+            onClick={() => {
+              void actualizarActivo();
+              if (idSeguimiento !== null) void actualizarSeguimiento();
+            }}
           >
             Reintentar
           </Button>
@@ -345,11 +264,7 @@ export default function Recalculos() {
             </div>
 
             <div>
-              <h2>
-                {ejecucion
-                  ? `Ejecución #${ejecucion.id}`
-                  : "Estado del proceso"}
-              </h2>
+              <h2>{ejecucion ? `Ejecución #${ejecucion.id}` : "Estado del proceso"}</h2>
 
               <p>
                 {ejecucion
@@ -359,22 +274,14 @@ export default function Recalculos() {
             </div>
           </div>
 
-          {ejecucion && (
-            <StatusBadge status={ejecucion.estado} />
-          )}
+          {ejecucion && <StatusBadge status={ejecucion.estado} />}
         </div>
 
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div aria-live="polite" aria-atomic="true">
           {ejecucion ? (
             <>
               <div className={styles.progressInfo}>
-                <span>
-                  {ejecucion.mensaje ??
-                    "Procesando productos"}
-                </span>
+                <span>{ejecucion.mensaje ?? "Procesando productos"}</span>
 
                 <strong>{ejecucion.progreso}%</strong>
               </div>
@@ -392,11 +299,7 @@ export default function Recalculos() {
 
                   <small>Productos procesados</small>
 
-                  <strong>
-                    {ejecucion.productos_procesados.toLocaleString(
-                      "es-CO",
-                    )}
-                  </strong>
+                  <strong>{ejecucion.productos_procesados.toLocaleString("es-CO")}</strong>
                 </div>
 
                 <div>
@@ -404,11 +307,7 @@ export default function Recalculos() {
 
                   <small>Tiempo transcurrido</small>
 
-                  <strong>
-                    {formatDuration(
-                      ejecucion.duracion_segundos ?? 0,
-                    )}
-                  </strong>
+                  <strong>{formatDuration(ejecucion.duracion_segundos ?? 0)}</strong>
                 </div>
 
                 <div>
@@ -416,41 +315,22 @@ export default function Recalculos() {
 
                   <small>Iniciado por</small>
 
-                  <strong>
-                    {ejecucion.iniciado_por}
-                  </strong>
+                  <strong>{ejecucion.iniciado_por}</strong>
                 </div>
               </div>
             </>
           ) : resultado ? (
-            <div
-              className={
-                resultado.estado === "OK"
-                  ? styles.success
-                  : styles.error
-              }
-            >
-              {resultado.estado === "OK" ? (
-                <CheckCircle2 size={20} />
-              ) : (
-                <AlertTriangle size={20} />
-              )}
+            <div className={resultado.estado === "OK" ? styles.success : styles.error}>
+              {resultado.estado === "OK" ? <CheckCircle2 size={20} /> : <AlertTriangle size={20} />}
 
               <div>
-                <strong>
-                  Ejecución #{resultado.id}
-                </strong>
+                <strong>Ejecución #{resultado.id}</strong>
 
                 <p>{resultado.mensaje}</p>
 
                 <p>
-                  {resultado.productos_procesados.toLocaleString(
-                    "es-CO",
-                  )}{" "}
-                  productos procesados ·{" "}
-                  {formatDuration(
-                    resultado.duracion_segundos,
-                  )}
+                  {resultado.productos_procesados.toLocaleString("es-CO")} productos procesados ·{" "}
+                  {formatDuration(resultado.duracion_segundos)}
                 </p>
               </div>
             </div>
@@ -485,9 +365,7 @@ export default function Recalculos() {
           <div>
             <h2>Historial de ejecuciones</h2>
 
-            <p>
-              Consulta el resultado de los procesos anteriores.
-            </p>
+            <p>Consulta el resultado de los procesos anteriores.</p>
           </div>
 
           <Button
@@ -512,11 +390,8 @@ export default function Recalculos() {
               caption="Historial de ejecuciones"
               columns={columns}
               data={
-                historial?.ejecuciones.map((row) =>
-                  row.id === ejecucion?.id
-                    ? ejecucion
-                    : row,
-                ) ?? []
+                historial?.ejecuciones.map((row) => (row.id === ejecucion?.id ? ejecucion : row)) ??
+                []
               }
               loading={isLoading}
               rowKey={(row) => row.id}
@@ -546,30 +421,21 @@ export default function Recalculos() {
         >
           <div className={styles.modalBody}>
             <p className={styles.confirmation}>
-              ¿Estás seguro de que deseas iniciar el
-              recálculo de precios en todas las tiendas?
+              ¿Estás seguro de que deseas iniciar el recálculo de precios en todas las tiendas?
             </p>
 
             <div className={styles.warning}>
-              El proceso tardará aproximadamente 60 segundos.
-              Durante este tiempo no podrás iniciar otra
-              ejecución.
+              El proceso tardará aproximadamente 60 segundos. Durante este tiempo no podrás iniciar
+              otra ejecución.
             </div>
           </div>
 
           <div className={styles.modalFooter}>
-            <Button
-              variant="secondary"
-              onClick={() => setConfirmacion(false)}
-              disabled={iniciando}
-            >
+            <Button variant="secondary" onClick={() => setConfirmacion(false)} disabled={iniciando}>
               Cancelar
             </Button>
 
-            <Button
-              onClick={iniciar}
-              loading={iniciando}
-            >
+            <Button onClick={iniciar} loading={iniciando}>
               <Play size={17} />
               Confirmar e iniciar
             </Button>

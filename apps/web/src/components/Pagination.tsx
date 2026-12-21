@@ -1,15 +1,10 @@
 "use client";
 
-import {
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@promociones/ui-kit";
 
-import type {
-  Paginacion,
-} from "@/types/database.types";
+import type { Paginacion } from "@/types/database.types";
 
 import styles from "./console.module.css";
 
@@ -19,37 +14,16 @@ interface PaginationProps {
   onSizeChange: (size: number) => void;
 }
 
-export default function Pagination({
-  pagination,
-  onPageChange,
-  onSizeChange,
-}: PaginationProps) {
-  const {
-    pagina,
-    tamano_pagina,
-    total_registros,
-    total_paginas,
-  } = pagination;
+export default function Pagination({ pagination, onPageChange, onSizeChange }: PaginationProps) {
+  const { pagina, tamano_pagina, total_registros, total_paginas } = pagination;
 
-  const start =
-    total_registros === 0
-      ? 0
-      : (pagina - 1) * tamano_pagina + 1;
+  const start = total_registros === 0 ? 0 : (pagina - 1) * tamano_pagina + 1;
 
-  const end = Math.min(
-    pagina * tamano_pagina,
-    total_registros,
-  );
+  const end = Math.min(pagina * tamano_pagina, total_registros);
 
-  const firstPage = Math.max(
-    1,
-    Math.min(pagina - 2, total_paginas - 4),
-  );
+  const firstPage = Math.max(1, Math.min(pagina - 2, total_paginas - 4));
 
-  const pages = Array.from(
-    { length: Math.min(5, total_paginas) },
-    (_, index) => firstPage + index,
-  );
+  const pages = Array.from({ length: Math.min(5, total_paginas) }, (_, index) => firstPage + index);
 
   return (
     <div className={styles.pagination}>
@@ -60,12 +34,9 @@ export default function Pagination({
       <div className={styles.paginationControls}>
         <label>
           Por página
-
           <select
             value={tamano_pagina}
-            onChange={(event) =>
-              onSizeChange(Number(event.target.value))
-            }
+            onChange={(event) => onSizeChange(Number(event.target.value))}
           >
             {[5, 10, 20, 50].map((size) => (
               <option key={size} value={size}>
@@ -87,12 +58,8 @@ export default function Pagination({
         {pages.map((page) => (
           <Button
             key={page}
-            variant={
-              page === pagina ? "primary" : "ghost"
-            }
-            aria-current={
-              page === pagina ? "page" : undefined
-            }
+            variant={page === pagina ? "primary" : "ghost"}
+            aria-current={page === pagina ? "page" : undefined}
             onClick={() => onPageChange(page)}
           >
             {page}

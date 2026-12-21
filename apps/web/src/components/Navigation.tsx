@@ -3,10 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import {
-  Tags,
-  RefreshCw,
-} from "lucide-react";
+import { Tags, RefreshCw } from "lucide-react";
 
 import { BrandIcon } from "@promociones/ui-kit";
 
@@ -23,18 +20,11 @@ export default function Navigation() {
           <span>Mercado</span>
         </Link>
 
-        <nav
-          className={styles.navigation}
-          aria-label="Navegación principal"
-        >
+        <nav className={styles.navigation} aria-label="Navegación principal">
           <Link
             href="/"
-            className={
-              pathname === "/" ? styles.activeLink : ""
-            }
-            aria-current={
-              pathname === "/" ? "page" : undefined
-            }
+            className={pathname === "/" ? styles.activeLink : ""}
+            aria-current={pathname === "/" ? "page" : undefined}
           >
             <Tags size={18} />
             Promociones
@@ -42,16 +32,8 @@ export default function Navigation() {
 
           <Link
             href="/recalculos"
-            className={
-              pathname === "/recalculos"
-                ? styles.activeLink
-                : ""
-            }
-            aria-current={
-              pathname === "/recalculos"
-                ? "page"
-                : undefined
-            }
+            className={pathname === "/recalculos" ? styles.activeLink : ""}
+            aria-current={pathname === "/recalculos" ? "page" : undefined}
           >
             <RefreshCw size={17} />
             Recálculos
