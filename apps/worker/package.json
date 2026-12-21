@@ -14,5 +14,9 @@
     "@types/node": "^22.20.8",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "mssql": "^12.8.9",
+    "zod": "^4.6.7"
   }
 }

@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 44 44"
+  fill="none"
+>
+  <rect
+    width="44"
+    height="44"
+    rx="13"
+    fill="#087565"
+  />
+
+  <path
+    d="M8 17L22 8L36 17L22 26L8 17Z"
+    fill="#A7F3D0"
+  />
+
+  <path
+    d="M8 25L13 22L22 28L31 22L36 25L22 35L8 25Z"
+    fill="white"
+  />
+
+  <circle
+    cx="22"
+    cy="17"
+    r="2.5"
+    fill="#087565"
+  />
+</svg>
