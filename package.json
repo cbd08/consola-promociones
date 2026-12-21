@@ -8,16 +8,23 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
+    "predev": "npm run build:kit",
     "dev:worker": "npm run dev --workspace=apps/worker",
-    "build": "npm run build --workspace=apps/web",
+    "build": "npm run build:kit && npm run build:worker && npm run build --workspace=apps/web",
+    "build:kit": "npm run build --workspace=packages/ui-kit",
     "build:worker": "npm run build --workspace=apps/worker",
     "lint": "npm run lint --workspace=apps/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "npm exec --workspace=apps/web -- tsc --noEmit && npm run typecheck --workspace=apps/worker"
+    "typecheck": "npm run build:kit && npm exec --workspace=apps/web -- tsc --noEmit && npm run typecheck --workspace=apps/worker && npm run typecheck --workspace=packages/ui-kit",
+    "test": "vitest run",
+    "storybook": "npm run storybook --workspace=packages/ui-kit",
+    "build:storybook": "npm run build-storybook --workspace=packages/ui-kit"
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.2.0",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.6"
   }
 }
