@@ -40,3 +40,9 @@ docker-data/
 *.mdf
 *.ldf
 *.bak
+
+# Storybook
+storybook-static/
+
+# Vitest
+.vitest/
