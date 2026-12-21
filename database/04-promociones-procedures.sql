@@ -216,7 +216,7 @@ BEGIN
                     activo,
                     actualizado_por,
                     actualizado_en,
-                    CONVERT(VARCHAR(18), version, 1) AS version
+                    CONVERT(VARCHAR(18), CONVERT(BINARY(8), version), 1) AS version
                 FROM dbo.promocion WITH (UPDLOCK)
                 WHERE id = @id
                 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
@@ -265,7 +265,7 @@ BEGIN
                 activo,
                 actualizado_por,
                 actualizado_en,
-                CONVERT(VARCHAR(18), version, 1) AS version
+                CONVERT(VARCHAR(18), CONVERT(BINARY(8), version), 1) AS version
             FROM dbo.promocion
             WHERE id = @id
             FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
@@ -340,7 +340,7 @@ BEGIN
         vigente_desde,
         vigente_hasta,
         activo,
-        CONVERT(VARCHAR(18), version, 1) AS version,
+        CONVERT(VARCHAR(18), CONVERT(BINARY(8), version), 1) AS version,
         actualizado_por,
         actualizado_en
     FROM dbo.promocion
@@ -448,7 +448,7 @@ BEGIN
             ELSE 'VIGENTE'
         END AS vigencia,
 
-        CONVERT(VARCHAR(18), p.version, 1) AS version,
+        CONVERT(VARCHAR(18), CONVERT(BINARY(8), p.version), 1) AS version,
 
         p.actualizado_por,
         p.actualizado_en
